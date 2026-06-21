@@ -12,14 +12,6 @@ from fastapi.middleware.cors import CORSMiddleware
 # Read the allowed frontend URL from environment variables, fallback to localhost
 ALLOWED_ORIGIN = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[ALLOWED_ORIGIN], 
-    allow_credentials=True,
-    allow_methods=["POST"],  # Restrict strictly to POST requests for security
-    allow_headers=["*"],
-)
-
 # 1. Initialize API and Model
 app = FastAPI(title="Liveness Detection API")
 
